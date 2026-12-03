@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 21 - Testing and Optimization</title>
+  <!-- Preload the CSS file that is needed for the first paint -->
+  <link rel="preload" href="Practical21.css" as="style">
+  <link rel="stylesheet" href="Practical21.css">
+</head>
+<body>
+  <header><h1>Responsive Event Page - Optimized</h1></header>
+  <main>
+    <h2>Gallery (lazy loaded images)</h2>
+    <div class="gallery">
+      <!-- width/height prevent layout shift; loading="lazy" loads images only when scrolled near -->
+      <img src="event.svg" alt="Event image 1" width="600" height="300" loading="lazy">
+      <img src="event.svg" alt="Event image 2" width="600" height="300" loading="lazy">
+      <img src="event.svg" alt="Event image 3" width="600" height="300" loading="lazy">
+    </div>
+
+    <h2>Video (loads metadata only)</h2>
+    <video controls preload="metadata" width="480">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+
+    <h2>Browser and Screen-size Test Report</h2>
+    <table>
+      <tr><th>Browser</th><th>Screen</th><th>Result</th><th>Fix applied</th></tr>
+      <tr><td>Chrome</td><td>Desktop 1366px</td><td>OK</td><td>-</td></tr>
+      <tr><td>Edge</td><td>Tablet 768px</td><td>OK</td><td>-</td></tr>
+      <tr><td>Firefox</td><td>Mobile 375px</td><td>OK</td><td>Used fallback flex layout via @supports</td></tr>
+    </table>
+
+    <h2>Optimization Checklist</h2>
+    <ul>
+      <li>Use SVG/WebP images and correct sizes (compress with tinypng.com or squoosh.app)</li>
+      <li>Lazy load images: <code>loading="lazy"</code></li>
+      <li>Minify CSS and JS (remove spaces and comments)</li>
+      <li>Use <code>preload="metadata"</code> for video, avoid autoplay</li>
+      <li>Test with Chrome DevTools: Network tab (load time), Lighthouse (performance score), Device toolbar (screen sizes)</li>
+    </ul>
+  </main>
+</body>
+</html>

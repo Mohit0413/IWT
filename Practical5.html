@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 5 - College Event (Image, Audio, Video)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Annual Tech Fest 2026</h1></header>
+  <main>
+    <section>
+      <h2>Event Poster (Image)</h2>
+      <img src="event.svg" alt="Annual Tech Fest poster" width="600" height="300">
+    </section>
+    <section>
+      <h2>Event Theme Music (Audio)</h2>
+      <audio controls>
+        <source src="sound.wav" type="audio/wav">
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+    <section>
+      <h2>Event Highlights (Video)</h2>
+      <video controls width="480" poster="event.svg">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+      <p>Note: the video needs an internet connection. You can replace the link with your own file, e.g. <code>highlights.mp4</code>.</p>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> Tech Fest</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

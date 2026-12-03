@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | College Website</title>
+  <meta name="description" content="Campus Connect - responsive college website built with HTML5, CSS3 and Bootstrap.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Campus Connect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero text-white text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Welcome to Campus Connect</h1>
+      <p class="lead">Learn. Build. Grow.</p>
+      <a href="#courses" class="btn btn-warning btn-lg">Explore Courses</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="container py-5">
+      <h2 class="text-center mb-4">About Us</h2>
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>Campus Connect offers modern programs with practical learning, expert faculty and strong placement support.</p></div>
+        <div class="col-md-6"><img src="../event.svg" class="img-fluid rounded shadow" alt="Campus event banner" width="600" height="300" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="bg-light py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Courses</h2>
+        <div class="row g-4">
+          <div class="col-12 col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5 class="card-title">B.E. CSE</h5><p class="card-text">Programming, web, databases and AI.</p></div></div></div>
+          <div class="col-12 col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5 class="card-title">B.E. ECE</h5><p class="card-text">Electronics, communication and embedded systems.</p></div></div></div>
+          <div class="col-12 col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5 class="card-title">BBA</h5><p class="card-text">Management, finance and marketing.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="container py-5">
+      <h2 class="text-center mb-4">Upcoming Events</h2>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between"><span>Hackathon</span><span class="badge bg-primary">15 Dec</span></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Tech Fest</span><span class="badge bg-success">20 Dec</span></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Alumni Meet</span><span class="badge bg-danger">5 Jan</span></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="bg-light py-5">
+      <div class="container" style="max-width:600px">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <form id="contactForm" novalidate>
+          <div class="mb-3"><label for="name" class="form-label">Name</label><input type="text" id="name" class="form-control" required minlength="3"><div class="invalid-feedback">Enter at least 3 characters.</div></div>
+          <div class="mb-3"><label for="email" class="form-label">Email</label><input type="email" id="email" class="form-control" required><div class="invalid-feedback">Enter a valid email.</div></div>
+          <div class="mb-3"><label for="msg" class="form-label">Message</label><textarea id="msg" class="form-control" rows="4" required></textarea><div class="invalid-feedback">Message is required.</div></div>
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+        <div id="status" class="mt-3" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3">&copy; <span id="year"></span> Campus Connect | <a class="text-warning" href="404.html">404 page</a></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

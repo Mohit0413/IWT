@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 12 - CSS Selectors, Specificity, Inheritance</title>
+  <link rel="stylesheet" href="Practical12.css">
+</head>
+<body>
+  <h1>Student Profile</h1>
+  <div id="profile">
+    <h2>Rahul Sharma</h2>
+    <p>Course: B.E. CSE</p>
+    <p class="highlight">Roll No: 2610990001</p>
+    <h3>Skills</h3>
+    <ul><li>HTML</li><li>CSS</li><li>C Programming</li></ul>
+    <label>Name: <input type="text" value="Rahul"></label>
+    <p><a href="https://github.com">GitHub (attribute selector: href starts with https)</a></p>
+  </div>
+
+  <h2>Specificity Demo</h2>
+  <p id="demo" class="demo-class">Element, class and ID all target me. The ID selector wins, so I am purple.</p>
+
+  <h2>Inheritance Demo</h2>
+  <div><p>This paragraph inherits the font-family from body without any rule of its own.</p></div>
+</body>
+</html>

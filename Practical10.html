@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 10 - Accessible College Webpage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link: keyboard users press Tab once to jump to the main content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <h1>Accessible College Webpage</h1>
+  </header>
+  <nav aria-label="Main navigation">
+    <a href="#main">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="gallery">
+      <h2>Campus Gallery</h2>
+      <!-- Meaningful alternative text for images -->
+      <img src="event.svg" alt="Poster of the Annual Tech Fest at Chitkara University" width="600" height="300">
+      <p>Tip: screen readers read the alt text aloud. Decorative images use <code>alt=""</code>.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form data-feedback aria-labelledby="formTitle">
+        <h3 id="formTitle">Send us a message</h3>
+        <label for="name">Name <span aria-hidden="true">*</span></label>
+        <input type="text" id="name" required aria-required="true" autocomplete="name">
+
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input type="email" id="email" required aria-required="true" autocomplete="email" aria-describedby="emailHelp">
+        <small id="emailHelp">We will never share your email.</small>
+
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <input type="radio" id="byEmail" name="method" checked><label for="byEmail" style="display:inline">Email</label>
+          <input type="radio" id="byPhone" name="method"><label for="byPhone" style="display:inline">Phone</label>
+        </fieldset>
+
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4" required aria-required="true"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+      <!-- aria-live makes screen readers announce the result -->
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> Accessible College</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

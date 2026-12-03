@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 23 - Website Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Website Maintenance Report</h1></header>
+  <main>
+    <section>
+      <h2>1. Content Update Log</h2>
+      <table>
+        <tr><th>Date</th><th>Page</th><th>Change</th></tr>
+        <tr><td>01-12-2026</td><td>Practical2.html</td><td>Updated profile text</td></tr>
+        <tr><td>02-12-2026</td><td>Practical4.html</td><td>Added new timetable row</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>2. Broken Link Checker</h2>
+      <p>Click the button to test each link. A missing page is included on purpose to show a broken link.</p>
+      <ul id="links">
+        <li><a href="index.html">index.html</a></li>
+        <li><a href="Practical1.html">Practical1.html</a></li>
+        <li><a href="Practical22.html">Practical22.html</a></li>
+        <li><a href="missing-page.html">missing-page.html</a></li>
+      </ul>
+      <button id="checkBtn">Check Links</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>3. Validation and Testing Checklist</h2>
+      <ul>
+        <li>HTML validated at <a href="https://validator.w3.org" target="_blank">validator.w3.org</a></li>
+        <li>CSS validated at <a href="https://jigsaw.w3.org/css-validator/" target="_blank">jigsaw.w3.org/css-validator</a></li>
+        <li>Accessibility checked using Chrome Lighthouse (Accessibility score)</li>
+        <li>Responsive behaviour checked with DevTools device toolbar (375px, 768px, 1366px)</li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> IWT Practical</p></footer>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('checkBtn').addEventListener('click', function () {
+      var result = document.getElementById('result');
+      var links = document.querySelectorAll('#links a');
+      result.className = 'message success';
+      result.innerHTML = 'Checking...';
+      var report = '', done = 0;
+      links.forEach(function (a) {
+        fetch(a.getAttribute('href'), { method: 'HEAD' })
+          .then(function (r) { report += '<p>' + a.textContent + ': ' + (r.ok ? 'OK' : 'BROKEN (' + r.status + ')') + '</p>'; })
+          .catch(function () { report += '<p>' + a.textContent + ': could not check (use a web server)</p>'; })
+          .then(function () { if (++done === links.length) result.innerHTML = report; });
+      });
+    });
+  </script>
+</body>
+</html>

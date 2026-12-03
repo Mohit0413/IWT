@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Website (FIXED VERSION)</title>
+  <link rel="stylesheet" href="Practical20.css">
+</head>
+<body>
+  <header>
+    <h1>Chitkara College</h1>   <!-- FIX 1: closing tag was </h2> -->
+  </header>
+  <nav>
+    <a href="Practical20_broken.html">Broken Version</a>   <!-- FIX 2: link pointed to missing home.html -->
+    <a href="Practical20_fixed.html">Courses</a>           <!-- FIX 3: wrong extension .htm -->
+    <a href="index.html">Index</a>                         <!-- FIX 4: attribute value now quoted -->
+  </nav>
+  <main>
+    <h2>About Us</h2>
+    <p>We offer quality education.</p>   <!-- FIX 5: paragraph tag closed -->
+    <img src="event.svg" alt="College event banner" width="600" height="300">   <!-- FIX 6: missing image replaced, alt added -->
+    <ul>
+      <li>Engineering</li>   <!-- FIX 7: list items closed -->
+      <li>Management</li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Chitkara College</footer>
+</body>
+</html>

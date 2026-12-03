@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 11 - Inline, Internal and External CSS</title>
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="Practical11.css">
+
+  <!-- INTERNAL CSS -->
+  <style>
+    h2 { color: #b91c1c; font-family: Georgia, serif; }
+    .internal { color: #7c3aed; font-style: italic; text-decoration: underline; }
+    * { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>CSS Types and Basics</h1>
+
+  <h2>1. Inline CSS</h2>
+  <p style="color: orange; font-size: 20px; text-align: center;">This paragraph uses inline CSS (style attribute).</p>
+
+  <h2>2. Internal CSS</h2>
+  <p class="internal">This paragraph is styled in the &lt;style&gt; tag in the head.</p>
+
+  <h2>3. External CSS</h2>
+  <p class="external">This paragraph is styled from Practical11.css.</p>
+
+  <h2>Selectors, Colors and Units</h2>
+  <p style="color:#ff0000">Hex color</p>
+  <p style="color:rgb(0,128,0)">RGB color</p>
+  <p style="color:hsl(240,100%,40%)">HSL color</p>
+  <p style="font-size:12px">12px (pixels - fixed)</p>
+  <p style="font-size:1.5em">1.5em (relative to parent)</p>
+  <p style="font-size:1.2rem">1.2rem (relative to root)</p>
+  <div id="unitBox">This box is 50% wide (percentage unit).</div>
+
+  <h2>Typography and Text Styling</h2>
+  <p style="font-family: 'Courier New', monospace; font-weight: bold;">Courier bold text</p>
+  <p style="text-transform: capitalize; letter-spacing: 3px; text-shadow: 2px 2px 4px grey;">text with spacing and shadow</p>
+  <p style="text-align: right; text-decoration: line-through;">Right aligned, line-through</p>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 9 - Student Portal (UI/UX)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Student Portal</h1><p>Welcome back! Everything you need in one place.</p></header>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#courses">Courses</a>
+    <a href="#feedback-form">Feedback</a>
+  </nav>
+  <main>
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <p>Attendance: <strong>86%</strong> | Pending assignments: <strong>3</strong></p>
+      <a class="btn" href="#courses">View Courses</a>
+      <a class="btn" href="#feedback-form">Give Feedback</a>
+    </section>
+    <section id="courses">
+      <h2>My Courses</h2>
+      <table>
+        <tr><th>Course</th><th>Code</th><th>Status</th></tr>
+        <tr><td>Structured Programming Concepts</td><td>26CSE0105</td><td>Ongoing</td></tr>
+        <tr><td>Internet and Web Technologies</td><td>26CSE0106</td><td>Ongoing</td></tr>
+      </table>
+    </section>
+    <section id="feedback-form">
+      <h2>Feedback</h2>
+      <form data-feedback>
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+        <label for="rating">Rating</label>
+        <select id="rating" required>
+          <option value="">-- Select --</option>
+          <option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option>
+        </select>
+        <label for="comments">Comments</label>
+        <textarea id="comments" rows="4" required></textarea>
+        <button type="submit">Send Feedback</button>
+      </form>
+      <div id="feedback" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> Student Portal</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

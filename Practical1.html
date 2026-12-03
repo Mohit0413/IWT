@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 1 - Client-Server Architecture and HTTP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Practical 1: Client-Server Architecture</h1></header>
+  <main>
+    <section>
+      <h2>What is Client-Server Architecture?</h2>
+      <p>The <b>client</b> (browser) sends a <b>request</b>. The <b>server</b> processes it and sends back a <b>response</b> (HTML, CSS, JS, images...).</p>
+      <p><b>Browser (Client)</b> &rarr; HTTP Request &rarr; <b>Web Server</b> &rarr; HTTP Response &rarr; <b>Browser</b></p>
+    </section>
+
+    <section>
+      <h2>Common HTTP Status Codes</h2>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>200</td><td>OK - request successful</td></tr>
+        <tr><td>301</td><td>Moved permanently</td></tr>
+        <tr><td>404</td><td>Not found</td></tr>
+        <tr><td>500</td><td>Internal server error</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Observe Request and Response with Developer Tools</h2>
+      <ol>
+        <li>Press <b>F12</b> (or right click &rarr; Inspect) in Chrome/Edge.</li>
+        <li>Open the <b>Network</b> tab and refresh the page (F5).</li>
+        <li>Click a file (e.g. Practical1.html) to see <b>Headers</b>: Request URL, Method, Status Code, Request Headers, Response Headers.</li>
+        <li>Check the <b>Response</b> / <b>Preview</b> tab to see what the server sent.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Try It: Send a Request</h2>
+      <p>This button sends a GET request for this page using JavaScript and shows the response details.
+         (Works when the page is opened through a web server or GitHub Pages.)</p>
+      <button id="sendBtn">Send GET Request</button>
+      <pre id="output">Click the button...</pre>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> IWT Practical</p></footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('sendBtn').addEventListener('click', function () {
+      var out = document.getElementById('output');
+      var start = performance.now();
+      fetch(location.href)
+        .then(function (res) {
+          var text = 'Request : GET ' + location.href + '\nStatus  : ' + res.status + ' ' + res.statusText +
+                     '\nContent-Type: ' + res.headers.get('content-type') +
+                     '\nTime    : ' + Math.round(performance.now() - start) + ' ms';
+          out.textContent = text;
+        })
+        .catch(function () {
+          out.textContent = 'Request failed. Open this page using a web server / GitHub Pages (file:// blocks fetch).';
+        });
+    });
+  </script>
+</body>
+</html>

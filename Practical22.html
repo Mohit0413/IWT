@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 22 - Deploying on GitHub Pages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Deploy a Static Website on GitHub Pages</h1></header>
+  <main>
+    <section>
+      <h2>Steps</h2>
+      <ol>
+        <li>Log in to GitHub and create a <b>public</b> repository (e.g. <code>IWT</code>).</li>
+        <li>Click <b>Add file &rarr; Upload files</b> and upload all website files (<code>index.html</code>, CSS, JS, images).</li>
+        <li>Click <b>Commit changes</b>.</li>
+        <li>Go to <b>Settings &rarr; Pages</b>.</li>
+        <li>Under <b>Branch</b> choose <code>main</code> and folder <code>/ (root)</code>, then click <b>Save</b>.</li>
+        <li>Wait 1-2 minutes. Your site is live at <code>https://your-username.github.io/IWT/</code>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Pre-deployment checklist</h2>
+      <ul>
+        <li>Home page is named <code>index.html</code> (lowercase).</li>
+        <li>File names are case-sensitive: <code>Practical1.html</code> is not <code>practical1.html</code>.</li>
+        <li>Use relative links such as <code>style.css</code>, not <code>C:\Users\...\style.css</code>.</li>
+        <li>No spaces in file names.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>This repository</h2>
+      <p>The <a href="index.html">index page</a> of this repository lists all practicals and works as the deployed website.</p>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> IWT Practical</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

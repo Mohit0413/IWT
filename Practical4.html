@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 4 - Course Information</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>B.E. CSE - Course Information</h1></header>
+  <nav>
+    <a href="#subjects">Subjects</a>
+    <a href="#steps">Admission Steps</a>
+    <a href="#timetable">Time Table</a>
+    <a href="Practical5.html">Next Practical</a>
+  </nav>
+  <main>
+    <section id="subjects">
+      <h2>Subjects (Unordered &amp; Nested List)</h2>
+      <ul>
+        <li>Programming
+          <ul>
+            <li>Structured Programming Concepts (C)</li>
+            <li>Internet &amp; Web Technologies</li>
+          </ul>
+        </li>
+        <li>Mathematics
+          <ul>
+            <li>Linear Algebra and Calculus</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+    <section id="steps">
+      <h2>Admission Steps (Ordered List)</h2>
+      <ol>
+        <li>Fill the online application form</li>
+        <li>Upload documents</li>
+        <li>Pay the fee</li>
+        <li>Get the confirmation</li>
+      </ol>
+    </section>
+    <section id="timetable">
+      <h2>Weekly Time Table (Table)</h2>
+      <table>
+        <caption>Semester 1</caption>
+        <thead><tr><th>Day</th><th>Subject</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>C Programming</td><td>4:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>Web Technologies</td><td>5:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>Linear Algebra</td><td>6:00 PM</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://www.chitkara.edu.in" target="_blank">Visit university website</a></p>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> Course Information</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

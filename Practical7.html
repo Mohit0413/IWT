@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 7 - Registration Form with HTML5 Validation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Registration Form with Validation</h1></header>
+  <main>
+    <section>
+      <form data-feedback>
+        <label for="name">Full Name (letters only, 3-30 characters)</label>
+        <input type="text" id="name" required pattern="[A-Za-z ]+" minlength="3" maxlength="30" title="Only letters and spaces">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@chitkara.edu.in">
+
+        <label for="phone">Mobile Number (10 digits)</label>
+        <input type="tel" id="phone" required pattern="[0-9]{10}" title="Enter exactly 10 digits">
+
+        <label for="pass">Password (minimum 8 characters)</label>
+        <input type="password" id="pass" required minlength="8" maxlength="20">
+
+        <label for="age">Age (17 to 30)</label>
+        <input type="number" id="age" required min="17" max="30">
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required min="1990-01-01" max="2010-12-31">
+
+        <label for="course">Course</label>
+        <select id="course" required>
+          <option value="">-- Select --</option>
+          <option>B.E. CSE</option>
+          <option>B.E. ECE</option>
+        </select>
+
+        <label><input type="checkbox" required> I agree to the terms and conditions</label>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </form>
+      <div id="feedback" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><p>&copy; <span id="year"></span> College Portal</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
